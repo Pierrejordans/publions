@@ -1,0 +1,30 @@
+{
+  "name": "publions",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Prototype : affiches associatives co-construites avec l'IA (calques éditables + juge visuel)",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.15.0",
+    "@blueprintjs/core": "^6.0.0",
+    "@blueprintjs/icons": "^6.0.0",
+    "@blueprintjs/select": "^6.0.0",
+    "mobx-react-lite": "^5.1.4",
+    "next": "16.4.6",
+    "polotno": "4.24.0",
+    "react": "^19.3.0",
+    "react-dom": "^19.3.0",
+    "zod": "^4.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "typescript": "^5.6.0"
+  }
+}
