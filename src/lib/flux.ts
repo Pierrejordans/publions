@@ -12,7 +12,8 @@ export async function generateImage(opts: { prompt: string; width: number; heigh
   const scale = Math.min(1, Math.sqrt((1440 * 2048) / (opts.width * opts.height)));
   const round16 = (n: number) => Math.max(256, Math.round((n * scale) / 16) * 16);
 
-  const submit = await fetch(`https://api.bfl.ai/v1/${model}`, {
+  const base = process.env.BFL_BASE_URL ?? "https://api.eu.bfl.ai";
+  const submit = await fetch(`${base}/v1/${model}`, {
     method: "POST",
     headers: { accept: "application/json", "Content-Type": "application/json", "x-key": key },
     body: JSON.stringify({ prompt: opts.prompt, width: round16(opts.width), height: round16(opts.height), output_format: "png" }),

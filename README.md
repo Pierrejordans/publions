@@ -13,9 +13,9 @@ Brief guidé ─► 3 pistes (LLM directeur artistique) ─► visuel FLUX + cal
 
 | Rôle | Brique | Fichier |
 | --- | --- | --- |
-| Directeur artistique | GLM 5.3 Flash (API compatible OpenAI, configurable) | `src/lib/llm.ts`, `src/lib/prompts.ts` |
-| Visuels | Black Forest Labs (FLUX) | `src/lib/flux.ts` |
-| Juge visuel | Claude Opus 5.5 ou Sonnet 5.5, vision + sortie structurée | `src/lib/judge.ts` |
+| Directeur artistique | GLM 5.3 Flash via l'API Mistral (UE), compatible OpenAI | `src/lib/llm.ts`, `src/lib/prompts.ts` |
+| Visuels | Black Forest Labs (FLUX), point d'accès UE `api.eu.bfl.ai` | `src/lib/flux.ts` |
+| Juge visuel | Claude Opus 5.5 ou Sonnet 5.5, vision + sortie structurée (pas de point d'accès UE direct) | `src/lib/judge.ts` |
 | Document éditable | JSON Polotno + calques SVG à texte éditable | `src/lib/types.ts`, `src/lib/svgText.ts` |
 | Orchestration | Navigateur (rendu PNG via Polotno) + routes API Next.js | `src/lib/client/pipeline.ts`, `src/app/api/*` |
 | Interface | Brief, choix des pistes, éditeur + panneau IA | `src/app/page.tsx`, `src/components/*` |
@@ -37,7 +37,7 @@ cp .env.example .env.local   # puis renseigner les clés
 npm run dev                  # http://localhost:3000
 ```
 
-Clés nécessaires : LLM (GLM via OpenRouter ou Z.ai), Black Forest Labs, Anthropic, Polotno (essai 30 jours).
+Clés nécessaires : Mistral (pour GLM 5.3 Flash), Black Forest Labs, Anthropic, Polotno (essai 30 jours).
 
 ## État et prochaines étapes
 
