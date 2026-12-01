@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { requireEnv, withErrors } from "@/lib/apiError";
 import { z } from "zod";
 import { llmJson } from "@/lib/llm";
 import { RETOUCHE_SYSTEM } from "@/lib/prompts";
@@ -14,7 +15,8 @@ const Out = z.object({ document: PosterDocSchema, calquesSvg: PisteSchema.shape.
  * Les sources lourdes (images, SVG en data URL) sont remplacées par des marqueurs avant l'envoi au LLM,
  * puis restaurées : le LLM ne manipule que la mise en page.
  */
-export async function POST(req: Request) {
+export const POST = withErrors(async (req: Request) => {
+  requireEnv("LLM_BASE_URL", "LLM_API_KEY", "LLM_MODEL");
   const { doc, demandes } = Body.parse(await req.json());
   const sources = new Map<string, string>();
   const light = {
@@ -53,4 +55,4 @@ export async function POST(req: Request) {
     })),
   };
   return NextResponse.json({ document: restored, resume: out.resume });
-}
+});

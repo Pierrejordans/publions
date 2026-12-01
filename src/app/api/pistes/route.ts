@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { requireEnv, withErrors } from "@/lib/apiError";
 import { llmJson } from "@/lib/llm";
 import { DA_SYSTEM } from "@/lib/prompts";
 import { BriefSchema, FORMATS, PistesSchema } from "@/lib/types";
@@ -6,7 +7,8 @@ import { BriefSchema, FORMATS, PistesSchema } from "@/lib/types";
 export const maxDuration = 120;
 
 /** Brief -> 3 pistes créatives divergentes (concept + calques + JSON Polotno). */
-export async function POST(req: Request) {
+export const POST = withErrors(async (req: Request) => {
+  requireEnv("LLM_BASE_URL", "LLM_API_KEY", "LLM_MODEL");
   const brief = BriefSchema.parse(await req.json());
   const f = FORMATS[brief.format];
   const out = await llmJson({
@@ -16,4 +18,4 @@ export async function POST(req: Request) {
     temperature: 1,
   });
   return NextResponse.json(out);
-}
+});

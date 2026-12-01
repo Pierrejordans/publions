@@ -9,7 +9,14 @@ const MAX_TOURS_AUTO = 2;
 
 async function post<T>(url: string, body: unknown): Promise<T> {
   const res = await fetch(url, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
-  if (!res.ok) throw new Error(`${url} : ${res.status} ${await res.text()}`);
+  if (!res.ok) {
+    const text = await res.text();
+    let msg = text;
+    try {
+      msg = JSON.parse(text).error ?? text;
+    } catch {}
+    throw new Error(msg || `${url} : erreur ${res.status}`);
+  }
   return res.json();
 }
 
